@@ -1,0 +1,112 @@
+<!--
+  FOOTER RESMI WANGSA — satu baris, rata tengah, dipakai di SEMUA slide.
+  [Globe] wangsa.or.id  |  [YouTube] [Instagram] [TikTok] @wahanagenerasiaceh
+
+  Cara pakai:
+  1. Salin blok CSS di bawah ke dalam bagian style slide (setelah CSS dasar).
+  2. Salin elemen footer ke dalam elemen main.poster.
+  3. Pilih kelas warna:
+     - footer-light  -> teks & ikon putih #FFFFFF, untuk slide gelap / slide dengan foto di bawah (sampul, interlude gelap, putih-atas + foto bawah).
+     - footer-dark   -> teks & ikon arang #222222 langsung di atas putih, TANPA kabut abu-abu.
+  4. Slide split panorama (kolom putih 68%): tambahkan kelas footer-col-left (foto di kanan)
+     atau footer-col-right (foto di kiri) agar footer berada di tengah kolom putih.
+  5. Pada slide gelap / foto bawah, letakkan elemen div.bottom-scrim (dengan atribut data-qa-edge)
+     tepat sebelum <footer> agar footer putih tetap terbaca. Jangan pakai scrim di slide putih.
+-->
+
+<style>
+.wangsa-footer {
+  position: absolute;
+  left: 64px; right: 64px; bottom: 64px;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  font-family: var(--font-body, 'Open Sans', sans-serif);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.footer-item { display: inline-flex; align-items: center; gap: 9px; }
+.footer-social { gap: 8px; }
+.footer-social > span { margin-left: 3px; }
+.footer-icon { width: 22px; height: 22px; flex-shrink: 0; display: block; }
+.footer-sep { width: 1px; height: 18px; flex-shrink: 0; }
+
+/* Warna */
+.footer-light { color: #FFFFFF; }
+.footer-light .footer-sep { background: rgba(255, 255, 255, 0.45); }
+.footer-dark { color: #222222; }
+.footer-dark .footer-sep { background: rgba(34, 34, 34, 0.32); }
+
+/* Slide split panorama: footer di tengah kolom putih 606px */
+.wangsa-footer.footer-col-left,
+.wangsa-footer.footer-col-right {
+  width: 606px;
+  font-size: 18px;
+  gap: 16px;
+}
+.wangsa-footer.footer-col-left { left: 64px; right: auto; }
+.wangsa-footer.footer-col-right { left: auto; right: 64px; }
+.footer-col-left .footer-item, .footer-col-right .footer-item { gap: 8px; }
+.footer-col-left .footer-social, .footer-col-right .footer-social { gap: 7px; }
+
+/* Scrim tipis hanya untuk slide gelap / foto bawah */
+.bottom-scrim {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 124px;
+  background: linear-gradient(to top, rgba(8, 9, 12, 0.90) 0%, rgba(8, 9, 12, 0.50) 56%, rgba(8, 9, 12, 0) 100%);
+  pointer-events: none;
+  z-index: 8;
+}
+</style>
+
+<!-- ===== Varian slide gelap / foto bawah ===== -->
+<div class="bottom-scrim" data-qa-edge></div>
+<footer class="wangsa-footer footer-light" data-qa="footer" data-qa-block>
+  <span class="footer-item">
+    <svg class="footer-icon footer-icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><line x1="2.5" y1="12" x2="21.5" y2="12"></line><path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19z"></path></svg>
+    <span>wangsa.or.id</span>
+  </span>
+  <span class="footer-sep" aria-hidden="true"></span>
+  <span class="footer-item footer-social">
+    <svg class="footer-icon footer-icon-youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="M10 8.8v6.4l5.4-3.2z"></path></svg>
+    <svg class="footer-icon footer-icon-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect><circle cx="12" cy="12" r="4.3"></circle><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" stroke="none"></circle></svg>
+    <svg class="footer-icon footer-icon-tiktok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(12 12) scale(1.1) translate(-11.9 -12)"><path d="M9 12.2a4.3 4.3 0 1 0 4.3 4.3V3.2c.5 3.1 2.7 5.2 5.9 5.5"></path></g></svg>
+    <span>@wahanagenerasiaceh</span>
+  </span>
+</footer>
+
+<!-- ===== Varian slide putih penuh (tanpa scrim) ===== -->
+<footer class="wangsa-footer footer-dark" data-qa="footer" data-qa-block>
+  <span class="footer-item">
+    <svg class="footer-icon footer-icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><line x1="2.5" y1="12" x2="21.5" y2="12"></line><path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19z"></path></svg>
+    <span>wangsa.or.id</span>
+  </span>
+  <span class="footer-sep" aria-hidden="true"></span>
+  <span class="footer-item footer-social">
+    <svg class="footer-icon footer-icon-youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="M10 8.8v6.4l5.4-3.2z"></path></svg>
+    <svg class="footer-icon footer-icon-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect><circle cx="12" cy="12" r="4.3"></circle><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" stroke="none"></circle></svg>
+    <svg class="footer-icon footer-icon-tiktok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(12 12) scale(1.1) translate(-11.9 -12)"><path d="M9 12.2a4.3 4.3 0 1 0 4.3 4.3V3.2c.5 3.1 2.7 5.2 5.9 5.5"></path></g></svg>
+    <span>@wahanagenerasiaceh</span>
+  </span>
+</footer>
+
+<!-- ===== Varian split: foto di kanan, kolom putih di kiri (footer-col-left).
+     Untuk foto di kiri, ganti menjadi: class="wangsa-footer footer-dark footer-col-right" ===== -->
+<footer class="wangsa-footer footer-dark footer-col-left" data-qa="footer" data-qa-block>
+  <span class="footer-item">
+    <svg class="footer-icon footer-icon-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><line x1="2.5" y1="12" x2="21.5" y2="12"></line><path d="M12 2.5a14.5 14.5 0 0 1 0 19 14.5 14.5 0 0 1 0-19z"></path></svg>
+    <span>wangsa.or.id</span>
+  </span>
+  <span class="footer-sep" aria-hidden="true"></span>
+  <span class="footer-item footer-social">
+    <svg class="footer-icon footer-icon-youtube" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"></rect><path d="M10 8.8v6.4l5.4-3.2z"></path></svg>
+    <svg class="footer-icon footer-icon-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"></rect><circle cx="12" cy="12" r="4.3"></circle><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" stroke="none"></circle></svg>
+    <svg class="footer-icon footer-icon-tiktok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(12 12) scale(1.1) translate(-11.9 -12)"><path d="M9 12.2a4.3 4.3 0 1 0 4.3 4.3V3.2c.5 3.1 2.7 5.2 5.9 5.5"></path></g></svg>
+    <span>@wahanagenerasiaceh</span>
+  </span>
+</footer>
